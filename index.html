@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ozaukee Interurban Trail Birding Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+<nav id="navbar">
+  <div class="nav-left">
+    <img src="assets/images/logo.png" alt="Ozaukee Interurban Trail Logo" class="nav-logo">
+    <h1><span class="ozaukee">Ozaukee</span> <span class="interurban">Interurban Trail Birding</span></h1>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Map</a></li>
+    <li><a href="conservation.html" class="active">Conservation Efforts</a></li>
+    <li><a href="forthebirds.html" class="active">For the Birds</a></li>
+    <li><a href="sponsors.html" class="active">Sponsors</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul>
+</nav>
+
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div class="splash-card">
+    <img src="assets/images/logo.png" alt="Ozaukee Interurban Trail Logo" class="splash-logo">
+    
+    <h2>Welcome to the Ozaukee Interurban Trail Birding Guide</h2>
+    <div class="splash-text">
+      <p>
+        The Ozaukee Interurban Trail is a 30-mile regional, paved, transportation and
+        recreation shared-use trail spanning the length of Ozaukee County, through
+        diverse habitats including hardwood woodlands, wetlands, farmlands,
+        Cedar Creek, the Milwaukee River, and Lake Michigan. The Trail connects the
+        Ozaukee County communities of Mequon, Thiensville, Cedarburg, Grafton, Port
+        Washington, and Belgium along the historic Interurban Electric Railway right-of
+        way owned by We Energies.
+      </p>
+      <p>
+        Birds found along the Trail are a reflection of the habitat that it passes, so be prepared
+        to add raptors, waterfowl, shorebirds, warblers, and other songbirds to your list. The
+        map of birding hotspots included in this guide, along with the kingfisher logo signs,
+        are intended to direct you to the locations that offer the greatest birding success. So
+        pack your binoculars and field guide, and head outdoors to hike, bike, in-line skate,
+        or cross-country ski to see your favorite species.
+      </p>
+          <img src="assets/images/hotspot-sign.png" alt="Trailside Birding Hotspot Sign" class="splash-hotspot">
+    </div>
+    <button id="enter-btn">Enter Map</button>
+  </div>
+</div>
+
+
+  <!-- Map Container -->
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- PapaParse (for CSV) -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
