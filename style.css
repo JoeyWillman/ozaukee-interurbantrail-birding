@@ -226,7 +226,15 @@ html, body {
   height: 4px;
   margin-right: 8px;
   border-radius: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #e67e22,
+    #e67e22 10px,
+    transparent 10px,
+    transparent 16px
+  );
 }
+
 
 .legend-icon {
   width: 18px;
@@ -252,10 +260,14 @@ html, body {
 }
 
 .trail-line {
-  stroke: #e67e22;
+  stroke: #e67e22;          /* orange */
   stroke-width: 5;
   stroke-opacity: 0.9;
+  stroke-dasharray: 10, 6;  /* dash length, gap length */
+  stroke-linecap: round;    /* rounded dashes for smooth look */
+  filter: drop-shadow(0 0 3px rgba(0,0,0,0.3)); /* subtle shadow for contrast */
 }
+
 
 /* Popup habitat themes */
 .popup-lakemichigan .leaflet-popup-content-wrapper { border: 3px solid #6baed6; }
@@ -468,7 +480,7 @@ html, body {
     left: 0;
     padding: 0.5rem 0;
     border-top: 2px solid #2f7c31;
-    z-index: 999;       /* stay on top of map */
+    z-index: 2000;       /* stay on top of map */
   }
 
   .nav-links.show {
