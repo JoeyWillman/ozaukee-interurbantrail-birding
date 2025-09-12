@@ -2,8 +2,13 @@
 html, body {
   height: 100%;
   margin: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
   background-color: #2f7c31; /* green background */
+  font-family: 'Merriweather', serif; /* use Google font */
+}
+
+/* Headings use Dancing Script */
+h1, h2, h3, h4 {
+  font-family: 'Dancing Script', cursive;
 }
 
 /* Navbar */
@@ -15,7 +20,6 @@ html, body {
   justify-content: space-between;
   align-items: center;
   height: 60px;
-  font-family: 'Segoe UI', Arial, sans-serif;
   border-bottom: 4px solid #2f7c31;
   position: relative;
 }
@@ -67,7 +71,7 @@ html, body {
   color: #e67e22;
 }
 
-/* Hamburger button */
+/* Hamburger */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -86,26 +90,14 @@ html, body {
 
 /* Responsive Navbar */
 @media (max-width: 768px) {
-  #navbar {
-    flex-wrap: wrap;
-    height: auto;
-  }
-
-  .hamburger {
-    display: flex;
-  }
-
+  .hamburger { display: flex; }
   .nav-links {
     display: none;
     flex-direction: column;
     width: 100%;
     margin-top: 0.5rem;
   }
-
-  .nav-links.show {
-    display: flex;
-  }
-
+  .nav-links.show { display: flex; }
   .nav-links a {
     padding: 0.5rem 0;
     width: 100%;
@@ -118,7 +110,7 @@ html, body {
   width: 100%;
 }
 
-/* Splash Screen */
+/* Splash */
 #splash {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -143,23 +135,10 @@ html, body {
   align-items: center;
 }
 
-.splash-logo {
-  width: 120px;
-  margin: 0 auto 1rem auto;
-}
+.splash-logo { width: 120px; margin: 0 auto 1rem auto; }
+.splash-hotspot { width: 100px; margin: 1rem auto; border-radius: 6px; }
 
-.splash-hotspot {
-  width: 100px;
-  margin: 1rem auto;
-  display: block;
-  border-radius: 6px;
-}
-
-.splash-card h2 {
-  color: #226622;
-  margin: 1rem 0;
-  font-size: 1.6rem;
-}
+.splash-card h2 { color: #226622; margin: 1rem 0; font-size: 1.6rem; }
 
 .splash-text {
   text-align: left;
@@ -186,15 +165,19 @@ html, body {
   margin-top: 1rem;
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
+#enter-btn:hover { background-color: #cc6600; transform: translateY(-2px); }
+#enter-btn:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
 
-#enter-btn:hover {
-  background-color: #cc6600;
-  transform: translateY(-2px);
+/* Custom Marker Colors (force apply) */
+.icon-blue {
+  filter: brightness(0) saturate(100%) invert(21%) sepia(90%)
+          saturate(1500%) hue-rotate(200deg) brightness(80%) contrast(115%)
+          drop-shadow(0 0 5px rgba(255,255,255,0.9)) !important;
 }
-
-#enter-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+.icon-red {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(100%)
+          saturate(3500%) hue-rotate(350deg) brightness(75%) contrast(120%)
+          drop-shadow(0 0 5px rgba(255,255,255,0.9)) !important;
 }
 
 /* Legend */
@@ -207,33 +190,10 @@ html, body {
   color: #333;
   line-height: 1.4;
 }
-
-.legend h4 {
-  margin: 0 0 6px;
-  font-size: 15px;
-  color: #2f7c31;
-  font-weight: bold;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  margin-bottom: 4px;
-}
-
-.legend-line {
-  display: inline-block;
-  width: 22px;
-  height: 4px;
-  margin-right: 8px;
-  border-radius: 2px;
-}
-
-.legend-icon {
-  width: 18px;
-  height: 18px;
-  margin-right: 6px;
-}
+.legend h4 { margin: 0 0 6px; font-size: 15px; color: #2f7c31; font-weight: bold; }
+.legend-item { display: flex; align-items: center; margin-bottom: 4px; }
+.legend-line { width: 22px; height: 4px; margin-right: 8px; border-radius: 2px; }
+.legend-icon { width: 18px; height: 18px; margin-right: 6px; }
 
 /* Responsive content container */
 .content-container {
@@ -241,104 +201,10 @@ html, body {
   margin: 2rem auto;
   padding: 0 1rem;
   color: #ffffff;
-  font-family: 'Merriweather', serif;
 }
-
 .content-container h2 {
-  font-family: 'Dancing Script', cursive;
   font-size: 2.5rem;
   color: #2f7c31;
   margin: 2rem 0 1.5rem;
   text-align: center;
-}
-
-@media (max-width: 600px) {
-  .content-container {
-    padding: 0 0.6rem;
-  }
-}
-
-/* For the Birds links */
-.link-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem 1.5rem;
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0;
-}
-
-.link-list li a {
-  display: inline-block;
-  color: #17341b;
-  background: #dde3b8;
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.link-list li a:hover {
-  background: #2f7c31;
-  color: #fff;
-}
-
-@media (max-width: 600px) {
-  .link-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Sponsor cards */
-.sponsor-card {
-  background: #dde3b8;
-  padding: 1rem 1.5rem;
-  border-radius: 8px;
-  margin: 1rem 0;
-  color: #17341b;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-.sponsor-card h4 {
-  font-family: 'Dancing Script', cursive;
-  font-size: 1.6rem;
-  margin-bottom: 0.3rem;
-  color: #2f7c31;
-}
-
-.sponsor-card a {
-  display: inline-block;
-  margin: 0.3rem 0;
-  color: #2f7c31;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.sponsor-card a:hover {
-  text-decoration: underline;
-  color: #e67e22;
-}
-
-.sponsor-card .mission {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-top: 0.5rem;
-}
-
-@media (max-width: 600px) {
-  .sponsor-card {
-    padding: 0.8rem 1rem;
-    font-size: 0.9rem;
-  }
-
-  .sponsor-card h4 {
-    font-size: 1.2rem;
-  }
-}
-
-/* Popup tweaks */
-.leaflet-popup-content {
-  max-width: 250px;
-  font-size: 0.9rem;
 }
