@@ -3,20 +3,21 @@ html, body {
   height: 100%;
   margin: 0;
   font-family: 'Segoe UI', Arial, sans-serif;
-  background-color: #2f7c31; /* light sky blue */
+  background-color: #2f7c31; /* green background */
 }
 
 /* Navbar */
 #navbar {
-  background: #9ec9ec; /* light sky blue */
+  background: #9ec9ec;
   color: #333;
   padding: 0.4rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 60px; /* shorter height */
+  height: 60px;
   font-family: 'Segoe UI', Arial, sans-serif;
-  border-bottom: 4px solid #2f7c31; /* green accent border */
+  border-bottom: 4px solid #2f7c31;
+  position: relative;
 }
 
 .nav-left {
@@ -26,7 +27,7 @@ html, body {
 }
 
 .nav-logo {
-  height: 65px; /* smaller logo */
+  height: 65px;
 }
 
 #navbar h1 {
@@ -37,12 +38,12 @@ html, body {
 }
 
 #navbar .ozaukee {
-  color: #e67e22; /* trail orange */
+  color: #e67e22;
   font-weight: bold;
 }
 
 #navbar .interurban {
-  color: #2f7c31; /* trail green */
+  color: #2f7c31;
   font-style: italic;
   margin-left: 0.2rem;
 }
@@ -63,95 +64,117 @@ html, body {
 }
 
 .nav-links a:hover {
-  color: #e67e22; /* orange accent hover */
+  color: #e67e22;
 }
 
-
-.nav-logo {
-  height: 65px; /* smaller logo */
+/* Hamburger button */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
 }
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+  #navbar {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 0.5rem 0;
+    width: 100%;
+  }
+}
+
 /* Map */
 #map {
-  height: calc(100% - 50px); /* full height minus navbar */
+  height: calc(100% - 50px);
   width: 100%;
 }
 
-/* ================================
-   Splash Screen
-   ================================ */
+/* Splash Screen */
 #splash {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: #9ec9ec; /* sky blue */
+  background: #9ec9ec;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
 }
 
-/* Splash card container */
 .splash-card {
   background: #ffffff;
   border-radius: 16px;
-  padding: 2rem;
+  padding: 1.5rem;
   max-width: 700px;
-  width: 90%;
-  max-height: 90vh; /* fit within screen height */
+  width: 95%;
+  max-height: 90vh;
   text-align: center;
   box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-
   display: flex;
   flex-direction: column;
-  align-items: center;       /* center logo + content */
-  justify-content: space-between;
+  align-items: center;
 }
 
-/* Logo centered at top */
 .splash-logo {
-  width: 140px;
+  width: 120px;
   margin: 0 auto 1rem auto;
-  display: block;
 }
 
-/* Trailside hotspot sign */
 .splash-hotspot {
-  width: 120px;
+  width: 100px;
   margin: 1rem auto;
   display: block;
   border-radius: 6px;
 }
 
-/* Heading text */
 .splash-card h2 {
-  color: #226622; /* deep green */
+  color: #226622;
   margin: 1rem 0;
   font-size: 1.6rem;
 }
 
-/* Descriptive text */
 .splash-text {
   text-align: left;
   margin-bottom: 1.5rem;
   color: #333;
   line-height: 1.6;
-  flex: 1;                  /* let it expand */
-  overflow-y: auto;          /* scroll text if too tall */
+  flex: 1;
+  overflow-y: auto;
   padding-right: 0.5rem;
   width: 100%;
+  font-size: 0.95rem;
 }
 
-.splash-text::-webkit-scrollbar {
-  width: 8px;
-}
-.splash-text::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 4px;
-}
-
-/* Enter Map button */
 #enter-btn {
-  background-color: #e67300; /* trail orange */
+  background-color: #e67300;
   color: white;
   border: none;
   border-radius: 8px;
@@ -174,33 +197,6 @@ html, body {
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
-
-/* Custom Marker Colors */
-
-/* Blue on-trail icon with brighter glow */
-.icon-blue {
-  filter: brightness(0) saturate(100%) invert(21%) sepia(90%) 
-          saturate(1500%) hue-rotate(200deg) brightness(80%) contrast(115%)
-          drop-shadow(0 0 5px rgba(255,255,255,0.9));
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-/* Red off-trail icon with stronger glow */
-.icon-red {
-  filter: brightness(0) saturate(100%) invert(15%) sepia(100%) 
-          saturate(3500%) hue-rotate(350deg) brightness(75%) contrast(120%)
-          drop-shadow(0 0 5px rgba(255,255,255,0.9));
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-/* Hover effect for both */
-.icon-blue:hover,
-.icon-red:hover {
-  transform: scale(1.15);
-  filter: brightness(1.1) saturate(130%) 
-          drop-shadow(0 0 7px rgba(255,255,255,1));
-}
-
 /* Legend */
 .legend {
   background: white;
@@ -215,7 +211,7 @@ html, body {
 .legend h4 {
   margin: 0 0 6px;
   font-size: 15px;
-  color: #2f7c31; /* trail green */
+  color: #2f7c31;
   font-weight: bold;
 }
 
@@ -238,132 +234,31 @@ html, body {
   height: 18px;
   margin-right: 6px;
 }
-/* Hide map controls until splash is gone */
-.hidden-controls .leaflet-control {
-  display: none !important;
-}
 
-/* Trail styling */
-.leaflet-interactive {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Add a subtle halo around the trail for visibility */
-.trail-outline {
-  stroke: #ffffff;
-  stroke-width: 8;
-  stroke-opacity: 0.6;
-}
-
-.trail-line {
-  stroke: #e67e22;
-  stroke-width: 5;
-  stroke-opacity: 0.9;
-}
-
-/* Popup habitat themes */
-.popup-lakemichigan .leaflet-popup-content-wrapper { border: 3px solid #6baed6; }  /* light blue */
-.popup-riverine    .leaflet-popup-content-wrapper { border: 3px solid #08519c; }  /* royal blue */
-.popup-woodland    .leaflet-popup-content-wrapper { border: 3px solid #228b22; }  /* forest green */
-.popup-wetland     .leaflet-popup-content-wrapper { border: 3px solid #8fbc8f; }  /* sage green */
-.popup-grassland   .leaflet-popup-content-wrapper { border: 3px solid #7cfc00; }  /* grass green */
-.popup-other       .leaflet-popup-content-wrapper { border: 3px solid #999; }     /* gray fallback */
-
-.popup-card h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.2rem;
-  font-weight: bold;
-}
-
-/* ================================
-   Conservation Efforts Page
-   ================================ */
+/* Responsive content container */
 .content-container {
   max-width: 900px;
   margin: 2rem auto;
   padding: 0 1rem;
   color: #ffffff;
-  font-family: 'Merriweather', serif;  /* body text now serif */
+  font-family: 'Merriweather', serif;
 }
 
 .content-container h2 {
-  font-family: 'Dancing Script', cursive; /* cursive title */
-  font-size: 2.5rem;
-  color: #ffffff; /* trail green */
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
-
-.conservation-section {
-  margin-bottom: 2rem;
-}
-
-.conservation-section h3 {
-  font-family: 'Dancing Script', cursive; /* cursive section headers */
-  font-size: 2rem;
-  color: #ffffff;
-  margin-bottom: 0.5rem;
-}
-
-.conservation-section h4 {
-  font-family: 'Dancing Script', cursive; /* cursive subheaders */
-  font-size: 1.5rem;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-  color: #ffffff;
-}
-
-.conservation-section p,
-.conservation-section ul,
-.conservation-section li {
-  font-family: 'Merriweather', serif; /* serif body text */
-  font-size: 1rem;
-  line-height: 1.7;
-  margin-bottom: 1rem;
-}
-
-.conservation-section ul {
-  margin: 0.5rem 0 1rem 1.5rem;
-  list-style-type: disc;
-}
-
-/* Section wrapper for quote */
-.section-light {
-  padding-bottom: 3rem; /* adds space below the quote box */
-}
-
-/* Quote */
-.conservation-quote {
-  margin: 3rem auto;  /* keep spacing above and below inside the flow */
-  padding: 1.5rem;
-  font-size: 1.4rem;
-  font-style: italic;
   font-family: 'Dancing Script', cursive;
-  color: #226622;
-  background: #dde3b8;
-  border-left: 6px solid #010401;
-  border-radius: 8px;
-  max-width: 700px;
+  font-size: 2.5rem;
+  color: #2f7c31;
+  margin: 2rem 0 1.5rem;
   text-align: center;
-  line-height: 1.6;
 }
 
-
-.conservation-quote span {
-  display: block;
-  margin-top: 0.5rem;
-  font-weight: bold;
-  font-family: 'Merriweather', serif; /* serif attribution */
-  color: #17341b;
+@media (max-width: 600px) {
+  .content-container {
+    padding: 0 0.6rem;
+  }
 }
 
-.content-container,
-.page-section:last-of-type {
-  padding-bottom: 1rem; /* ensures the last block doesn’t touch the edge */
-}
-
-/* For the Birds link lists */
+/* For the Birds links */
 .link-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -389,18 +284,13 @@ html, body {
   color: #fff;
 }
 
-/* About Page Credits */
-.conservation-section p {
-  margin-bottom: 0.6rem;
+@media (max-width: 600px) {
+  .link-list {
+    grid-template-columns: 1fr;
+  }
 }
 
-.conservation-section em {
-  display: block;
-  margin-top: 1.5rem;
-  font-style: italic;
-  color: #17341b;
-}
-/* Sponsors Page */
+/* Sponsor cards */
 .sponsor-card {
   background: #dde3b8;
   padding: 1rem 1.5rem;
@@ -434,4 +324,21 @@ html, body {
   font-size: 0.95rem;
   line-height: 1.5;
   margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .sponsor-card {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .sponsor-card h4 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Popup tweaks */
+.leaflet-popup-content {
+  max-width: 250px;
+  font-size: 0.9rem;
 }
