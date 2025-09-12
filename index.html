@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <title>Ozaukee Interurban Trail Birding Map</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ozaukee Interurban Trail</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Merriweather&display=swap" rel="stylesheet">
-</head>
 
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Merriweather&display=swap" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
   <!-- Navbar -->
 <nav id="navbar">
@@ -18,15 +22,8 @@
       <span class="interurban">Interurban Trail</span>
     </h1>
   </div>
-
-  <!-- Hamburger -->
-  <div class="hamburger" id="hamburger">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-  <ul class="nav-links" id="nav-links">
+  <button class="hamburger" aria-label="Menu">&#9776;</button>
+  <ul class="nav-links">
     <li><a href="index.html">Map</a></li>
     <li><a href="conservation.html">Conservation Efforts</a></li>
     <li><a href="forthebirds.html">For the Birds</a></li>
