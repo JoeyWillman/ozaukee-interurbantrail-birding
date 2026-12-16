@@ -8,7 +8,7 @@ if (document.getElementById("map")) {
   map.getContainer().classList.add("hidden-controls");
 
   // Basemap
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_27a3_1_eff8648ee0beaf74f4f56673', {
     attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
     subdomains: 'abcd',
     maxZoom: 19
